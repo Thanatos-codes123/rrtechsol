@@ -573,18 +573,33 @@
           <!-- Double R Monogram -->
           <text x="158" y="68" fill="#131c36" font-family="Segoe UI, Arial, sans-serif" font-weight="900" font-size="64" font-style="italic" letter-spacing="-4">RR</text>
 
-          <!-- Blue Orbital Swoosh -->
-          <path d="M132 58C178 80 268 66 296 22" stroke="#1a64c2" stroke-width="5" stroke-linecap="round"/>
-          <path d="M145 64C190 82 265 70 292 30" stroke="#131c36" stroke-width="2.5" stroke-linecap="round"/>
+<!-- Blue Orbital Swoosh -->
+<defs>
+  <linearGradient id="rrOrbitGrad" x1="5%" y1="90%" x2="95%" y2="15%">
+    <stop offset="0%" stop-color="#1976d2" />
+    <stop offset="50%" stop-color="#1e4fa3" />
+    <stop offset="82%" stop-color="#4b3f9c" />
+    <stop offset="100%" stop-color="#6a48b8" />
+  </linearGradient>
+  <linearGradient id="rrOrbitRim" x1="10%" y1="85%" x2="95%" y2="20%">
+    <stop offset="0%" stop-color="#4fc3f7" stop-opacity="0.9" />
+    <stop offset="65%" stop-color="#7e57c2" stop-opacity="0.55" />
+    <stop offset="100%" stop-color="#b39ddb" stop-opacity="0.15" />
+  </linearGradient>
+</defs>
+<g id="rr-orbital-swoosh">
+  <path d="M 126 62 C 158 76, 224 76, 276 54 C 304 42, 316 26, 308 17 C 303 12, 290 13, 278 18 C 290 18, 297 22, 297 28 C 296 38, 274 51, 242 60 C 198 72, 156 68, 132 56 C 126 53, 122 59, 126 62 Z" fill="url(#rrOrbitGrad)" />
+  <path d="M 132 59 C 172 72, 232 69, 278 48 C 298 39, 307 28, 304 20" fill="none" stroke="url(#rrOrbitRim)" stroke-width="1.6" stroke-linecap="round" />
+</g>
 
           <!-- "RRTechsol" Main Title with Power Symbol 'O' -->
-          <text x="38" y="132" fill="#131c36" font-family="Segoe UI, Arial, sans-serif" font-weight="900" font-size="56" letter-spacing="-1">RRTechs</text>
+          <text x="68" y="132" fill="#131c36" font-family="Segoe UI, Arial, sans-serif" font-weight="900" font-size="56" letter-spacing="-1">RRTechs</text>
           
           <!-- Blue Power Symbol for 'o' -->
-          <circle cx="348" cy="116" r="15" stroke="#1a64c2" stroke-width="6"/>
-          <line x1="348" y1="96" x2="348" y2="114" stroke="#1a64c2" stroke-width="6" stroke-linecap="round"/>
+          <circle cx="316" cy="116" r="15" stroke="#1a64c2" stroke-width="6"/>
+          <line x1="316" y1="96" x2="316" y2="114" stroke="#1a64c2" stroke-width="6" stroke-linecap="round"/>
           
-          <text x="372" y="132" fill="#131c36" font-family="Segoe UI, Arial, sans-serif" font-weight="900" font-size="56">l</text>
+          <text x="337" y="132" fill="#131c36" font-family="Segoe UI, Arial, sans-serif" font-weight="900" font-size="56">l</text>
         </svg>
       </div>
 
