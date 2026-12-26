@@ -5,328 +5,318 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>RR Techsol | Smart Solutions. Better Tomorrow</title>
   <style>
-    /* ================= CARD-MATCHED COLOR PALETTE ================= */
     :root {
-      --silver-bg: #eef2f6;
-      --card-white: #ffffff;
-      --navy-dark: #131c36;
-      --royal-blue: #1a64c2;
-      --royal-blue-light: #2b7de9;
-      --text-dark: #1e293b;
-      --text-muted: #475569;
-      --border-subtle: #cbd5e1;
+      --bg-dark: #060a16;
+      --bg-card: rgba(12, 20, 42, 0.82);
+      --royal-blue: #1a4bb8;
+      --tech-cyan: #38bdf8;
+      --electric-blue: #3b82f6;
+      --border: rgba(56, 189, 248, 0.25);
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
     }
 
     * {
+      box-sizing: border-box;
       margin: 0;
       padding: 0;
-      box-sizing: border-box;
-      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
       scroll-behavior: smooth;
     }
 
     body {
-      background-color: var(--silver-bg);
-      color: var(--text-dark);
+      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+      background-color: var(--bg-dark);
+      background-image:
+        radial-gradient(circle at 75% 20%, rgba(26, 75, 184, 0.25) 0%, transparent 50%),
+        linear-gradient(rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
+      background-size: 100% 100%, 40px 40px, 40px 40px;
+      color: var(--text-main);
       overflow-x: hidden;
       line-height: 1.6;
     }
 
-    /* ================= NAVBAR ================= */
-    nav {
+    /* Fullscreen Built-in 3D Canvas */
+    #canvas3d {
       position: fixed;
       top: 0;
-      width: 100%;
-      padding: 14px 8%;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    header, section, footer, .brand-strip, .hero {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Sticky Dark Glass Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(6, 10, 22, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 4px 25px rgba(0, 0, 0, 0.55);
+    }
+
+    .nav-container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0.7rem 1.5rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(10px);
-      border-bottom: 2px solid var(--royal-blue);
-      box-shadow: 0 4px 20px rgba(19, 28, 54, 0.08);
-      z-index: 1000;
-    }
-
-    .nav-brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-    }
-
-    .nav-brand-text {
-      font-size: 1.5rem;
-      font-weight: 900;
-      color: var(--navy-dark);
-      letter-spacing: -0.5px;
     }
 
     .nav-links {
       display: flex;
-      gap: 26px;
+      gap: 1.8rem;
       list-style: none;
     }
 
     .nav-links a {
-      color: var(--navy-dark);
+      color: var(--text-main);
       text-decoration: none;
       font-weight: 600;
       font-size: 0.95rem;
-      transition: color 0.3s;
+      transition: color 0.25s, text-shadow 0.25s;
     }
 
     .nav-links a:hover {
-      color: var(--royal-blue);
+      color: var(--tech-cyan);
+      text-shadow: 0 0 12px rgba(56, 189, 248, 0.6);
     }
 
-    /* ================= HERO SECTION (EXACT CARD FRONT FORMAT) ================= */
+    /* Hero Section */
     .hero {
-      position: relative;
-      min-height: 100vh;
-      display: flex;
+      max-width: 1180px;
+      margin: 0 auto;
+      min-height: 86vh;
+      padding: 4rem 1.5rem;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
       align-items: center;
-      justify-content: center;
-      padding: 110px 6% 70px 6%;
-      background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
-      overflow: hidden;
+      gap: 2.5rem;
     }
 
-    /* Subtle Tech Grid Canvas */
-    #tech-canvas {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 1;
-      opacity: 0.55;
-    }
-
-    /* Business Card Style Hero Container */
     .hero-card {
       position: relative;
-      z-index: 2;
-      width: 100%;
-      max-width: 960px;
-      background: linear-gradient(145deg, #ffffff 0%, #f1f5f9 100%);
-      border-radius: 20px;
-      padding: 55px 50px;
-      box-shadow: 0 25px 60px rgba(19, 28, 54, 0.16);
-      border: 1px solid #ffffff;
+      background: rgba(11, 18, 38, 0.86);
+      backdrop-filter: blur(14px);
+      border-radius: 22px;
+      padding: 3rem 2.75rem;
+      box-shadow: 0 25px 65px rgba(0, 0, 0, 0.65), inset 0 0 30px rgba(56, 189, 248, 0.06);
+      border: 1px solid var(--border);
       overflow: hidden;
-      text-align: center;
     }
 
-    /* Exact Diagonal Navy & Royal Blue Corner Stripe from Card Front */
+    /* Technical Corner Bracket & Diagonal Accent */
     .hero-card::after {
       content: '';
       position: absolute;
-      bottom: -85px;
-      right: -85px;
-      width: 280px;
-      height: 280px;
-      background: var(--navy-dark);
-      border-top: 14px solid var(--royal-blue);
-      transform: rotate(-45deg);
+      bottom: -45px;
+      right: -55px;
+      width: 220px;
+      height: 150px;
+      background: rgba(26, 75, 184, 0.22);
+      border-top: 3px solid var(--tech-cyan);
+      transform: rotate(-32deg);
       pointer-events: none;
     }
 
-    .logo-svg-wrap {
-      margin: 0 auto 14px auto;
-      max-width: 420px;
-    }
-
-    .tagline-bar {
-      display: flex;
+    .tech-pill {
+      display: inline-flex;
       align-items: center;
-      justify-content: center;
-      gap: 14px;
-      margin: 10px auto 26px auto;
-      max-width: 520px;
+      gap: 0.5rem;
+      padding: 0.35rem 0.95rem;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--tech-cyan);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 1.25rem;
     }
 
-    .tagline-line {
-      height: 2.5px;
-      flex: 1;
-      background: var(--navy-dark);
+    .tech-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--tech-cyan);
+      box-shadow: 0 0 10px var(--tech-cyan);
     }
 
-    .tagline-text {
-      font-size: 0.95rem;
-      font-weight: 800;
-      letter-spacing: 2px;
-      color: var(--navy-dark);
-      text-transform: uppercase;
-    }
-
-    .hero-desc {
-      max-width: 640px;
-      margin: 0 auto 32px auto;
-      font-size: 1.1rem;
+    .hero-tagline {
+      margin-top: 1.35rem;
+      font-size: 1.08rem;
       color: var(--text-muted);
+      max-width: 510px;
     }
 
-    .btn-card {
+    .hero-tagline strong {
+      color: var(--text-main);
+    }
+
+    .hero-actions {
+      margin-top: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .btn-primary {
       display: inline-block;
-      padding: 14px 36px;
-      background: linear-gradient(90deg, var(--navy-dark), var(--royal-blue));
-      color: #ffffff;
-      font-weight: 700;
-      border-radius: 8px;
-      text-decoration: none;
-      letter-spacing: 0.5px;
-      box-shadow: 0 8px 20px rgba(26, 100, 194, 0.3);
-      transition: transform 0.3s, box-shadow 0.3s;
-    }
-
-    .btn-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 12px 26px rgba(26, 100, 194, 0.45);
-    }
-
-    /* ================= INDIVIDUAL SCROLL POP-OUT ANIMATION ================= */
-    .pop-item {
-      opacity: 0;
-      transform: translateY(55px) scale(0.92);
-      transition: opacity 0.7s ease-out, transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .pop-item.visible {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-    }
-
-    /* ================= SECTION WRAPPER ================= */
-    .section-wrap {
-      padding: 85px 8%;
-      max-width: 1150px;
-      margin: 0 auto;
-    }
-
-    .section-header {
-      text-align: center;
-      margin-bottom: 45px;
-    }
-
-    .section-header h2 {
-      font-size: 2.3rem;
+      padding: 0.9rem 1.9rem;
+      background: linear-gradient(135deg, var(--electric-blue), var(--tech-cyan));
+      color: #050a18;
       font-weight: 800;
-      color: var(--navy-dark);
-      margin-bottom: 8px;
+      text-decoration: none;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 0 24px rgba(56, 189, 248, 0.4);
+      transition: transform 0.25s, box-shadow 0.25s;
     }
 
-    .section-header h2 span {
-      color: var(--royal-blue);
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 0 36px rgba(56, 189, 248, 0.75);
     }
 
-    .section-header p {
+    .btn-outline {
+      display: inline-block;
+      padding: 0.9rem 1.8rem;
+      background: rgba(15, 23, 42, 0.7);
+      color: var(--tech-cyan);
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 10px;
+      border: 1.5px solid rgba(56, 189, 248, 0.45);
+      transition: background 0.25s, border-color 0.25s;
+    }
+
+    .btn-outline:hover {
+      background: rgba(56, 189, 248, 0.15);
+      border-color: var(--tech-cyan);
+    }
+
+    /* Sections */
+    section.content-sec {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 5rem 1.5rem;
+    }
+
+    .sec-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .sec-header h2 {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 0.4rem;
+    }
+
+    .sec-header p {
       color: var(--text-muted);
       font-size: 1.05rem;
     }
 
-    /* ================= 1. ABOUT US ================= */
-    .about-card {
-      background: var(--card-white);
-      border-left: 6px solid var(--royal-blue);
-      border-radius: 16px;
-      padding: 40px;
-      box-shadow: 0 12px 35px rgba(19, 28, 54, 0.08);
-      font-size: 1.1rem;
-      color: var(--text-dark);
-      text-align: center;
-    }
-
-    /* ================= 2. WHAT WE PROVIDE (EXACT CARD BACK FORMAT) ================= */
-    .services-banner {
-      background: linear-gradient(135deg, var(--royal-blue) 0%, #144d99 100%);
+    /* Technical Dark Glass Panel */
+    .dark-panel {
+      background: var(--bg-card);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
       border-radius: 20px;
-      overflow: hidden;
-      box-shadow: 0 20px 50px rgba(20, 77, 153, 0.25);
-      color: #ffffff;
+      padding: 2.5rem;
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.55);
     }
 
-    .services-top {
-      padding: 45px 40px 35px 40px;
-    }
-
-    .services-top h3 {
-      text-align: center;
-      font-size: 2rem;
-      margin-bottom: 30px;
-      letter-spacing: 1px;
-      text-transform: uppercase;
+    /* Services Banner (Royal Blue + Dark Cyber Glow) */
+    .services-shell {
+      background: linear-gradient(145deg, rgba(16, 36, 84, 0.88) 0%, rgba(10, 18, 40, 0.94) 100%);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 22px;
+      padding: 3.5rem 2.5rem;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6), inset 0 0 40px rgba(37, 99, 235, 0.15);
     }
 
     .services-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1.5rem;
+      perspective: 900px;
     }
 
-    .service-pill-card {
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      border-radius: 12px;
-      padding: 24px;
-      backdrop-filter: blur(6px);
-      transition: transform 0.3s, background 0.3s;
-    }
-
-    .service-pill-card:hover {
-      transform: translateY(-6px);
-      background: rgba(255, 255, 255, 0.2);
-    }
-
-    .service-pill-card h4 {
-      font-size: 1.2rem;
-      margin-bottom: 8px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .service-pill-card h4::before {
-      content: '•';
-      font-size: 1.6rem;
-      color: #93c5fd;
-    }
-
-    .service-pill-card p {
-      font-size: 0.95rem;
-      color: #e0f2fe;
-    }
-
-    /* White Brand Strip Matching Card Back */
-    .brands-white-strip {
-      background: #ffffff;
-      padding: 28px 30px;
-      border-top: 4px solid var(--navy-dark);
-      border-bottom: 14px solid var(--royal-blue);
+    .service-card-3d {
+      background: rgba(6, 12, 28, 0.72);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 16px;
+      padding: 1.85rem 1.5rem;
       text-align: center;
+      transform-style: preserve-3d;
+      transition: transform 0.12s ease-out, border-color 0.3s, box-shadow 0.3s;
     }
 
-    .brands-white-strip p {
-      color: var(--navy-dark);
+    .service-card-3d:hover {
+      border-color: var(--tech-cyan);
+      box-shadow: 0 18px 40px rgba(56, 189, 248, 0.22);
+    }
+
+    .service-card-3d .s-icon {
+      font-size: 2.2rem;
+      display: inline-block;
+      margin-bottom: 0.85rem;
+      transform: translateZ(42px);
+    }
+
+    .service-card-3d h3 {
+      font-size: 1.08rem;
       font-weight: 700;
-      font-size: 0.85rem;
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
-      margin-bottom: 18px;
+      color: var(--tech-cyan);
+      letter-spacing: 0.5px;
+      margin-bottom: 0.5rem;
+      transform: translateZ(28px);
     }
 
-    .brand-logos-row {
+    .service-card-3d p {
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      transform: translateZ(16px);
+    }
+
+    /* Supported Brands Strip (Dark Technical Bar) */
+    .brand-strip {
+      background: rgba(10, 17, 36, 0.92);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 1.6rem 1.5rem;
+      margin: 2rem 0;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .brand-strip-inner {
+      max-width: 1180px;
+      margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
-      justify-content: center;
+      justify-content: space-around;
       align-items: center;
-      gap: 28px;
+      gap: 2rem;
     }
 
     .brand-badge {
-      font-weight: 900;
+      font-weight: 800;
       font-size: 1.35rem;
       letter-spacing: 1px;
+      user-select: none;
     }
 
     .b-hp {
@@ -337,541 +327,542 @@
       height: 42px;
       border-radius: 50%;
       background: #0096d6;
-      color: #ffffff;
+      color: #fff;
       font-style: italic;
-      font-size: 1.25rem;
+      font-family: Georgia, serif;
+      font-size: 1.45rem;
     }
-
-    .b-samsung { color: #1428a0; letter-spacing: 1.5px; }
-
+    .b-samsung { color: #60a5fa; font-family: Arial, sans-serif; letter-spacing: 1.5px; }
     .b-dell {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 46px;
-      height: 46px;
+      color: #38bdf8;
+      border: 2.5px solid #38bdf8;
       border-radius: 50%;
-      border: 2.5px solid #007db8;
-      color: #007db8;
-      font-size: 0.85rem;
+      padding: 0.25rem 0.55rem;
+      font-size: 1.05rem;
     }
-
-    .b-acer { color: #83b81a; text-transform: lowercase; font-size: 1.55rem; }
-    .b-asus { color: #00539b; font-style: italic; }
+    .b-acer { color: #a3e635; font-style: italic; font-size: 1.55rem; text-transform: lowercase; }
+    .b-asus { color: #f8fafc; font-weight: 900; letter-spacing: 2px; }
     .b-lenovo {
       background: #e2231a;
-      color: #ffffff;
-      padding: 4px 12px;
-      font-size: 1.1rem;
+      color: #fff;
+      padding: 0.25rem 0.7rem;
+      border-radius: 3px;
+      font-size: 1.15rem;
     }
 
-    /* ================= 3. SUPPORT REQUEST FORM ================= */
-    .support-box {
-      background: var(--card-white);
-      border-radius: 20px;
-      padding: 45px;
-      max-width: 720px;
+    /* Support Form */
+    .form-grid {
+      max-width: 680px;
       margin: 0 auto;
-      box-shadow: 0 15px 40px rgba(19, 28, 54, 0.1);
-      border-top: 6px solid var(--navy-dark);
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
     }
 
-    .form-group {
-      margin-bottom: 20px;
-    }
-
-    .form-group label {
+    label {
       display: block;
-      margin-bottom: 8px;
-      font-weight: 700;
-      color: var(--navy-dark);
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--tech-cyan);
+      margin-bottom: 0.35rem;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 10px;
+      font-family: inherit;
       font-size: 0.95rem;
-    }
-
-    .form-group input,
-    .form-group select,
-    .form-group textarea {
-      width: 100%;
-      padding: 14px;
-      border-radius: 8px;
-      border: 1.5px solid var(--border-subtle);
-      background: #f8fafc;
-      color: var(--text-dark);
-      font-size: 1rem;
+      background: rgba(5, 9, 20, 0.9);
+      color: var(--text-main);
       outline: none;
-      transition: border-color 0.3s, background 0.3s;
+      transition: border-color 0.25s, box-shadow 0.25s;
     }
 
-    .form-group input:focus,
-    .form-group select:focus,
-    .form-group textarea:focus {
-      border-color: var(--royal-blue);
-      background: #ffffff;
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--tech-cyan);
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.25);
     }
 
-    .submit-btn {
-      width: 100%;
-      padding: 15px;
-      border: none;
-      border-radius: 8px;
-      background: linear-gradient(90deg, var(--navy-dark), var(--royal-blue));
-      color: #ffffff;
-      font-size: 1.1rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: opacity 0.3s, transform 0.2s;
-    }
-
-    .submit-btn:hover {
-      opacity: 0.95;
-      transform: translateY(-2px);
-    }
-
-    /* ================= 4. CONTACT DETAILS (EXACT CARD FRONT DETAILS) ================= */
-    .contact-card {
-      position: relative;
-      background: linear-gradient(145deg, #ffffff 0%, #f1f5f9 100%);
-      border-radius: 20px;
-      padding: 45px;
-      box-shadow: 0 15px 40px rgba(19, 28, 54, 0.1);
-      overflow: hidden;
-    }
-
-    .contact-card::after {
-      content: '';
-      position: absolute;
-      bottom: -75px;
-      right: -75px;
-      width: 220px;
-      height: 220px;
-      background: var(--navy-dark);
-      border-top: 12px solid var(--royal-blue);
-      transform: rotate(-45deg);
-      pointer-events: none;
-    }
-
-    .contact-person {
-      font-size: 1.8rem;
-      font-weight: 700;
-      color: var(--navy-dark);
-      margin-bottom: 24px;
-      border-bottom: 2px solid #e2e8f0;
-      padding-bottom: 12px;
-      display: inline-block;
-    }
-
-    .contact-list {
+    /* Contact Cards */
+    .contact-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 24px;
-      position: relative;
-      z-index: 2;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.5rem;
+      perspective: 900px;
     }
 
-    .contact-row {
-      display: flex;
-      align-items: flex-start;
-      gap: 14px;
-      background: #ffffff;
-      padding: 20px;
-      border-radius: 12px;
-      border: 1px solid #e2e8f0;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+    .contact-card-3d {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--tech-cyan);
+      border-radius: 16px;
+      padding: 1.75rem;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+      transform-style: preserve-3d;
+      transition: transform 0.12s ease-out, border-color 0.3s, box-shadow 0.3s;
     }
 
-    .contact-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      background: var(--navy-dark);
-      color: #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.1rem;
-      flex-shrink: 0;
+    .contact-card-3d:hover {
+      border-color: var(--tech-cyan);
+      box-shadow: 0 20px 45px rgba(56, 189, 248, 0.2);
     }
 
-    .contact-row h4 {
-      font-size: 0.85rem;
+    .contact-card-3d h4 {
+      color: var(--tech-cyan);
+      font-size: 0.9rem;
       text-transform: uppercase;
-      color: var(--royal-blue);
-      letter-spacing: 0.5px;
-      margin-bottom: 4px;
+      letter-spacing: 0.8px;
+      margin-bottom: 0.45rem;
+      transform: translateZ(25px);
     }
 
-    .contact-row p, .contact-row a {
-      color: var(--navy-dark);
+    .contact-card-3d p {
+      color: var(--text-main);
       font-weight: 600;
       font-size: 1rem;
-      text-decoration: none;
-      word-break: break-word;
-    }
-
-    .contact-row a:hover {
-      color: var(--royal-blue);
+      transform: translateZ(15px);
     }
 
     footer {
-      background: var(--navy-dark);
-      color: #cbd5e1;
+      background: #040711;
+      color: var(--text-muted);
       text-align: center;
-      padding: 28px 20px;
+      padding: 2rem 1.5rem;
+      border-top: 1px solid var(--border);
       font-size: 0.9rem;
-      border-top: 4px solid var(--royal-blue);
     }
 
-    @media (max-width: 768px) {
-      .hero-card { padding: 35px 22px; }
-      .nav-links { display: none; }
-      .support-box, .contact-card { padding: 28px 20px; }
+    /* BIDIRECTIONAL SCROLL POP-UP ANIMATION (Scroll Down AND Scroll Up) */
+    .pop-scroll {
+      opacity: 0;
+      transform: translateY(45px) scale(0.92);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+
+    .pop-scroll.in-view {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    @media (max-width: 860px) {
+      .hero {
+        grid-template-columns: 1fr;
+        min-height: auto;
+        padding-top: 2.5rem;
+      }
+      .nav-links {
+        display: none;
+      }
     }
   </style>
 </head>
 <body>
 
-  <!-- ================= NAVIGATION ================= -->
-  <nav>
-    <a href="#" class="nav-brand">
-      <!-- Mini RR Emblem -->
-      <svg width="34" height="34" viewBox="0 0 64 64" fill="none">
-        <rect x="4" y="16" width="6" height="6" fill="#1a64c2"/>
-        <rect x="12" y="10" width="6" height="6" fill="#131c36"/>
-        <rect x="12" y="22" width="6" height="6" fill="#1a64c2"/>
-        <text x="20" y="42" fill="#131c36" font-weight="900" font-size="30" font-style="italic">RR</text>
-        <path d="M12 42C26 50 48 44 58 24" stroke="#1a64c2" stroke-width="3.5" stroke-linecap="round"/>
-      </svg>
-      <span class="nav-brand-text">RRTechsol</span>
-    </a>
+  <!-- Built-in 3D Perspective Canvas -->
+  <canvas id="canvas3d"></canvas>
 
-    <ul class="nav-links">
-      <li><a href="#about">About Us</a></li>
-      <li><a href="#services">What We Provide</a></li>
-      <li><a href="#support">Ask For Support</a></li>
-      <li><a href="#contact">Contact Details</a></li>
-    </ul>
-  </nav>
-
-  <!-- ================= HERO SECTION (EXACT CARD FRONT STYLE) ================= -->
-  <header class="hero">
-    <canvas id="tech-canvas"></canvas>
-
-    <div class="hero-card pop-item">
-      <!-- Exact Business Card Logo SVG Recreation -->
-      <div class="logo-svg-wrap">
-        <svg viewBox="0 0 460 155" width="100%" fill="none" xmlns="http://w3.org">
-          <!-- Digital Square Pixels on top-left of RR -->
-          <rect x="135" y="18" width="8" height="8" fill="#1a64c2"/>
-          <rect x="146" y="12" width="8" height="8" fill="#131c36"/>
-          <rect x="157" y="18" width="8" height="8" fill="#1a64c2"/>
-          <rect x="128" y="29" width="8" height="8" fill="#2b7de9"/>
-          <rect x="139" y="29" width="8" height="8" fill="#131c36"/>
-          <rect x="150" y="29" width="8" height="8" fill="#1a64c2"/>
-          <rect x="135" y="40" width="8" height="8" fill="#1a64c2"/>
-          <rect x="146" y="40" width="8" height="8" fill="#131c36"/>
-
-          <!-- Double R Monogram -->
-          <text x="158" y="68" fill="#131c36" font-family="Segoe UI, Arial, sans-serif" font-weight="900" font-size="64" font-style="italic" letter-spacing="-4">RR</text>
-
-<!-- Blue Orbital Swoosh -->
-<defs>
-  <linearGradient id="rrOrbitGrad" x1="5%" y1="90%" x2="95%" y2="15%">
-    <stop offset="0%" stop-color="#1976d2" />
-    <stop offset="50%" stop-color="#1e4fa3" />
-    <stop offset="82%" stop-color="#4b3f9c" />
-    <stop offset="100%" stop-color="#6a48b8" />
-  </linearGradient>
-  <linearGradient id="rrOrbitRim" x1="10%" y1="85%" x2="95%" y2="20%">
-    <stop offset="0%" stop-color="#4fc3f7" stop-opacity="0.9" />
-    <stop offset="65%" stop-color="#7e57c2" stop-opacity="0.55" />
-    <stop offset="100%" stop-color="#b39ddb" stop-opacity="0.15" />
-  </linearGradient>
-</defs>
-<g id="rr-orbital-swoosh">
-  <path d="M 126 62 C 158 76, 224 76, 276 54 C 304 42, 316 26, 308 17 C 303 12, 290 13, 278 18 C 290 18, 297 22, 297 28 C 296 38, 274 51, 242 60 C 198 72, 156 68, 132 56 C 126 53, 122 59, 126 62 Z" fill="url(#rrOrbitGrad)" />
-  <path d="M 132 59 C 172 72, 232 69, 278 48 C 298 39, 307 28, 304 20" fill="none" stroke="url(#rrOrbitRim)" stroke-width="1.6" stroke-linecap="round" />
-</g>
-
-          <!-- "RRTechsol" Main Title with Power Symbol 'O' -->
-          <text x="68" y="132" fill="#131c36" font-family="Segoe UI, Arial, sans-serif" font-weight="900" font-size="56" letter-spacing="-1">RRTechs</text>
-          
-          <!-- Blue Power Symbol for 'o' -->
-          <circle cx="316" cy="116" r="15" stroke="#1a64c2" stroke-width="6"/>
-          <line x1="316" y1="96" x2="316" y2="114" stroke="#1a64c2" stroke-width="6" stroke-linecap="round"/>
-          
-          <text x="337" y="132" fill="#131c36" font-family="Segoe UI, Arial, sans-serif" font-weight="900" font-size="56">l</text>
+  <!-- Navigation with Exact RR Techsol Logo -->
+  <header>
+    <div class="nav-container">
+      <a href="#" style="text-decoration: none;">
+        <svg width="175" height="52" viewBox="0 0 360 110" xmlns="http://w3.org" aria-label="RR Techsol">
+          <!-- Pixel Cluster Top-Left -->
+          <rect x="112" y="10" width="6" height="6" fill="#38bdf8"/>
+          <rect x="120" y="10" width="6" height="6" fill="#2563eb"/>
+          <rect x="104" y="18" width="6" height="6" fill="#38bdf8"/>
+          <rect x="112" y="18" width="6" height="6" fill="#94a3b8"/>
+          <rect x="120" y="18" width="6" height="6" fill="#2563eb"/>
+          <rect x="112" y="26" width="6" height="6" fill="#38bdf8"/>
+          <!-- Interlocking RR Monogram -->
+          <path d="M126 12 H156 C168 12 174 18 172 28 C170 36 163 40 154 41 L168 58 H153 L141 42 H135 L131 58 H118 L126 12 Z M138 22 L136 33 H151 C156 33 159 31 160 27 C161 23 158 22 153 22 H138 Z" fill="#2563eb"/>
+          <path d="M168 12 H198 C210 12 216 18 214 28 C212 36 205 40 196 41 L210 58 H195 L183 42 H177 L173 58 H160 L168 12 Z M180 22 L178 33 H193 C198 33 201 31 202 27 C203 23 200 22 195 22 H180 Z" fill="#e2e8f0"/>
+          <!-- Swoosh Orbit -->
+          <path d="M106 46 C125 60 218 44 232 22 C238 13 224 9 208 12 C222 12 227 16 222 23 C208 40 128 52 106 46 Z" fill="#38bdf8"/>
+          <!-- RRTechsol Text -->
+          <text x="18" y="92" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-style="italic" font-size="38" fill="#3b82f6" letter-spacing="-1">RR</text>
+          <text x="80" y="92" font-family="Arial Black, Segoe UI, sans-serif" font-weight="900" font-size="38" fill="#f8fafc" letter-spacing="-0.5">Techs</text>
+          <!-- Power Button 'o' -->
+          <circle cx="222" cy="80" r="11" fill="none" stroke="#38bdf8" stroke-width="4.5"/>
+          <line x1="222" y1="66" x2="222" y2="79" stroke="#38bdf8" stroke-width="4.5" stroke-linecap="round"/>
+          <text x="238" y="92" font-family="Arial Black, Segoe UI, sans-serif" font-weight="900" font-size="38" fill="#f8fafc">l</text>
+          <!-- Tagline -->
+          <line x1="18" y1="103" x2="62" y2="103" stroke="#38bdf8" stroke-width="2.5"/>
+          <text x="68" y="106" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="9.5" fill="#cbd5e1" letter-spacing="1.4">SMART SOLUTIONS. BETTER TOMORROW</text>
+          <line x1="292" y1="103" x2="338" y2="103" stroke="#38bdf8" stroke-width="2.5"/>
         </svg>
-      </div>
-
-      <!-- Exact Tagline with Horizontal Lines -->
-      <div class="tagline-bar">
-        <span class="tagline-line"></span>
-        <!-- EDIT HERE: Tagline -->
-        <span class="tagline-text">SMART SOLUTIONS. BETTER TOMORROW</span>
-        <span class="tagline-line"></span>
-      </div>
-
-      <!-- EDIT HERE: Welcome Description -->
-      <p class="hero-desc">
-        Your trusted partner for complete IT Solutions, Cloud Services, Network Security, Software Solutions, and Multi-Brand Tech Support.
-      </p>
-
-      <a href="#support" class="btn-card">Request Tech Support</a>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#services">What We Provide</a></li>
+        <li><a href="#support">Support</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
     </div>
   </header>
 
-  <!-- ================= 1. ABOUT US (POPS OUT ON SCROLL) ================= -->
-  <section id="about" class="section-wrap">
-    <div class="section-header pop-item">
-      <h2>About <span>RR Techsol</span></h2>
+  <!-- Hero Section -->
+  <div class="hero">
+    <div class="hero-card pop-scroll">
+      <div class="tech-pill">
+        <span class="tech-dot"></span>
+        <span>SYSTEMS // CLOUD // SECURITY // SUPPORT</span>
+      </div>
+
+      <!-- High-Resolution Exact RR Techsol Logo -->
+      <svg width="100%" style="max-width: 390px; height: auto; display: block;" viewBox="0 0 360 115" xmlns="http://w3.org" role="img" aria-label="RR Techsol - Smart Solutions. Better Tomorrow">
+        <!-- Digital Pixel Cluster Top-Left of RR -->
+        <rect x="108" y="8" width="6.5" height="6.5" fill="#38bdf8"/>
+        <rect x="117" y="8" width="6.5" height="6.5" fill="#2563eb"/>
+        <rect x="99" y="16" width="6.5" height="6.5" fill="#38bdf8"/>
+        <rect x="108" y="16" width="6.5" height="6.5" fill="#94a3b8"/>
+        <rect x="117" y="16" width="6.5" height="6.5" fill="#2563eb"/>
+        <rect x="108" y="24" width="6.5" height="6.5" fill="#2563eb"/>
+        <rect x="117" y="24" width="6.5" height="6.5" fill="#38bdf8"/>
+
+        <!-- First 'R' -->
+        <path d="M126 10 H158 C171 10 177 17 175 27 C173 35 165 40 156 41 L171 58 H155 L142 42 H136 L132 58 H118 L126 10 Z M139 20 L137 32 H152 C158 32 161 30 162 26 C163 22 160 20 154 20 H139 Z" fill="#2563eb"/>
+
+        <!-- Second 'R' -->
+        <path d="M169 10 H201 C214 10 220 17 218 27 C216 35 208 40 199 41 L214 58 H198 L185 42 H179 L175 58 H161 L169 10 Z M182 20 L180 32 H195 C201 32 204 30 205 26 C206 22 203 20 197 20 H182 Z" fill="#e2e8f0"/>
+
+        <!-- Orbiting Blue Swoosh Ring -->
+        <path d="M104 45 C124 61 224 44 238 20 C244 10 228 6 211 9 C226 10 232 14 226 22 C211 40 128 52 104 45 Z" fill="#38bdf8"/>
+        <path d="M108 47 C130 63 226 47 240 23" fill="none" stroke="#60a5fa" stroke-width="1.5"/>
+
+        <!-- "RR" in Bold Italic -->
+        <text x="14" y="93" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-style="italic" font-size="40" fill="#3b82f6" letter-spacing="-1.5">RR</text>
+
+        <!-- "Techs" in Heavy Light-Silver -->
+        <text x="79" y="93" font-family="Arial Black, Segoe UI, sans-serif" font-weight="900" font-size="40" fill="#f8fafc" letter-spacing="-0.8">Techs</text>
+
+        <!-- Power-Button Icon replacing 'o' -->
+        <circle cx="225" cy="80" r="11.5" fill="none" stroke="#38bdf8" stroke-width="4.8"/>
+        <line x1="225" y1="65" x2="225" y2="79" stroke="#38bdf8" stroke-width="4.8" stroke-linecap="round"/>
+
+        <!-- "l" -->
+        <text x="242" y="93" font-family="Arial Black, Segoe UI, sans-serif" font-weight="900" font-size="40" fill="#f8fafc">l</text>
+
+        <!-- Horizontal Rules & Tagline -->
+        <line x1="14" y1="105" x2="60" y2="105" stroke="#38bdf8" stroke-width="2.5"/>
+        <text x="66" y="108.5" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="9.8" fill="#cbd5e1" letter-spacing="1.45">SMART SOLUTIONS. BETTER TOMORROW</text>
+        <line x1="296" y1="105" x2="344" y2="105" stroke="#38bdf8" stroke-width="2.5"/>
+      </svg>
+
+      <p class="hero-tagline">
+        Next-generation IT Solutions, Cloud Services, Network Security, Tech Support, and Software Solutions led by <strong>Ravinder Kumar</strong> in Rohini, New Delhi.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#support" class="btn-primary">Request Tech Support</a>
+        <a href="#services" class="btn-outline">Explore Services</a>
+      </div>
+    </div>
+    <div></div>
+  </div>
+
+  <!-- Supported Brands Banner -->
+  <div class="brand-strip pop-scroll">
+    <div class="brand-strip-inner">
+      <span class="brand-badge b-hp">hp</span>
+      <span class="brand-badge b-samsung">SAMSUNG</span>
+      <span class="brand-badge b-dell">DELL</span>
+      <span class="brand-badge b-acer">acer</span>
+      <span class="brand-badge b-asus">ASUS</span>
+      <span class="brand-badge b-lenovo">Lenovo</span>
+    </div>
+  </div>
+
+  <!-- About Us -->
+  <section id="about" class="content-sec">
+    <div class="sec-header pop-scroll">
+      <h2>About RR Techsol</h2>
       <p>Smart Solutions. Better Tomorrow.</p>
     </div>
-
-    <div class="about-card pop-item">
-      <!-- EDIT HERE: About Us Text -->
-      <p>
-        Located in Sector 34, Rohini, New Delhi, <strong>RR Techsol</strong> delivers dependable, modern technology solutions for homes, startups, and enterprises. Led by <strong>Ravinder Kumar</strong>, we specialize in end-to-end IT infrastructure, cloud deployment, network security, software solutions, and expert hardware support across all major laptop and desktop brands.
+    <div class="dark-panel pop-scroll">
+      <p style="font-size: 1.08rem; color: #e2e8f0; text-align: center; max-width: 840px; margin: 0 auto;">
+        Operating out of <strong style="color: #38bdf8;">Sector 34, Rohini, New Delhi</strong>, <strong>RR Techsol</strong> delivers end-to-end hardware, software, cloud, and cybersecurity engineering for homes and businesses. Whether you need multi-brand laptop and workstation servicing (HP, Samsung, Dell, Acer, Asus, Lenovo) or resilient enterprise IT infrastructure, we keep your operations running at peak performance.
       </p>
     </div>
   </section>
 
-  <!-- ================= 2. WHAT WE PROVIDE (EXACT CARD BACK FORMAT) ================= -->
-  <section id="services" class="section-wrap">
-    <div class="section-header pop-item">
-      <h2>What We <span>Provide</span></h2>
-      <p>Comprehensive IT services and multi-brand hardware support</p>
-    </div>
-
-    <div class="services-banner pop-item">
-      <div class="services-top">
-        <h3>Our Core Services</h3>
-        
-        <div class="services-grid">
-          <!-- EDIT HERE: Service 1 -->
-          <div class="service-pill-card pop-item">
-            <h4>IT SOLUTIONS</h4>
-            <p>Complete desktop & laptop setup, hardware upgrades, office IT infrastructure, and system optimization.</p>
-          </div>
-
-          <!-- EDIT HERE: Service 2 -->
-          <div class="service-pill-card pop-item">
-            <h4>CLOUD SERVICES</h4>
-            <p>Cloud storage, automated data backup, cloud migration, and reliable server management.</p>
-          </div>
-
-          <!-- EDIT HERE: Service 3 -->
-          <div class="service-pill-card pop-item">
-            <h4>NETWORK SECURITY</h4>
-            <p>Secure LAN/Wi-Fi setup, firewall configuration, antivirus protection, and data security.</p>
-          </div>
-
-          <!-- EDIT HERE: Service 4 -->
-          <div class="service-pill-card pop-item">
-            <h4>TECH SUPPORT</h4>
-            <p>Fast on-site and remote troubleshooting, OS installation, diagnostics, and hardware repairs.</p>
-          </div>
-
-          <!-- EDIT HERE: Service 5 -->
-          <div class="service-pill-card pop-item">
-            <h4>SOFTWARE SOLUTIONS</h4>
-            <p>Business software deployment, licensing, custom tools, and application troubleshooting.</p>
-          </div>
-        </div>
+  <!-- What We Provide -->
+  <section id="services" class="content-sec">
+    <div class="services-shell pop-scroll">
+      <div class="sec-header">
+        <h2>What We Provide</h2>
+        <p>Core technical capabilities &amp; enterprise services</p>
       </div>
-
-      <!-- Exact White Brand Bar from Card Back -->
-      <div class="brands-white-strip pop-item">
-        <p>Multi-Brand Sales, Service & Technical Support</p>
-        <div class="brand-logos-row">
-          <span class="brand-badge b-hp">hp</span>
-          <span class="brand-badge b-samsung">SAMSUNG</span>
-          <span class="brand-badge b-dell">DELL</span>
-          <span class="brand-badge b-acer">acer</span>
-          <span class="brand-badge b-asus">ASUS</span>
-          <span class="brand-badge b-lenovo">Lenovo</span>
+      <div class="services-grid">
+        <div class="service-card-3d pop-scroll">
+          <span class="s-icon">🖥️</span>
+          <h3>IT SOLUTIONS</h3>
+          <p>Complete hardware deployment, multi-brand device servicing, and custom IT infrastructure.</p>
+        </div>
+        <div class="service-card-3d pop-scroll">
+          <span class="s-icon">☁️</span>
+          <h3>CLOUD SERVICES</h3>
+          <p>Cloud migration, server architecture, automated data backups, and remote access setup.</p>
+        </div>
+        <div class="service-card-3d pop-scroll">
+          <span class="s-icon">🛡️</span>
+          <h3>NETWORK SECURITY</h3>
+          <p>Firewall hardening, endpoint protection, secure Wi-Fi, and vulnerability defense.</p>
+        </div>
+        <div class="service-card-3d pop-scroll">
+          <span class="s-icon">🎧</span>
+          <h3>TECH SUPPORT</h3>
+          <p>Rapid diagnostics, OS installation, laptop/desktop repair, and on-site engineering support.</p>
+        </div>
+        <div class="service-card-3d pop-scroll">
+          <span class="s-icon">💻</span>
+          <h3>SOFTWARE SOLUTIONS</h3>
+          <p>Custom web platforms, business software licensing, automation tools, and app support.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ================= 3. SUPPORT SECTION (POPS OUT ON SCROLL) ================= -->
-  <section id="support" class="section-wrap">
-    <div class="section-header pop-item">
-      <h2>Ask For <span>Support</span></h2>
-      <p>Select the service you need and describe your issue—your inquiry goes straight to our email.</p>
+  <!-- Support Inquiry Form -->
+  <section id="support" class="content-sec">
+    <div class="sec-header pop-scroll">
+      <h2>Request Support</h2>
+      <p>Select your required service and dispatch your inquiry directly to ravinderosho@gmail.com</p>
     </div>
-
-    <div class="support-box pop-item">
-      <!-- Direct email delivery to ravinderosho@gmail.com -->
-      <form action="https://formsubmit.co" method="POST">
-        <input type="hidden" name="_subject" value="New Support Inquiry - RR Techsol Website" />
-        <input type="hidden" name="_captcha" value="false" />
-
-        <div class="form-group">
-          <label for="name">Your Name *</label>
-          <input type="text" id="name" name="Customer_Name" placeholder="Enter your full name" required />
+    <div class="dark-panel pop-scroll">
+      <form class="form-grid" onsubmit="sendEmail(event)">
+        <div>
+          <label for="sender-name">Your Name *</label>
+          <input type="text" id="sender-name" required placeholder="Enter your full name" />
         </div>
-
-        <div class="form-group">
-          <label for="email">Your Email Address *</label>
-          <input type="email" id="email" name="email" placeholder="you@example.com" required />
+        <div>
+          <label for="sender-email">Your Email Address *</label>
+          <input type="email" id="sender-email" required placeholder="you@example.com" />
         </div>
-
-        <div class="form-group">
-          <label for="phone">Phone / WhatsApp Number (Optional)</label>
-          <input type="tel" id="phone" name="Phone_Number" placeholder="e.g. 9818XXXXXX" />
-        </div>
-
-        <div class="form-group">
-          <label for="support-type">Choose Type of Support *</label>
-          <select id="support-type" name="Support_Category" required>
-            <option value="" disabled selected>-- Select a support category --</option>
-            <!-- EDIT HERE: Support Options -->
-            <option value="IT Solutions">IT Solutions</option>
-            <option value="Cloud Services">Cloud Services</option>
-            <option value="Network Security">Network Security</option>
-            <option value="Tech Support (HP / Samsung / Dell / Acer / Asus / Lenovo)">Tech Support (HP / Samsung / Dell / Acer / Asus / Lenovo)</option>
-            <option value="Software Solutions">Software Solutions</option>
-            <option value="Other Inquiry">Other Inquiry</option>
+        <div>
+          <label for="support-service">Select Support Service *</label>
+          <select id="support-service" required>
+            <option value="">-- Choose a service --</option>
+            <option>IT Solutions</option>
+            <option>Cloud Services</option>
+            <option>Network Security</option>
+            <option>Tech Support (HP / Samsung / Dell / Acer / Asus / Lenovo)</option>
+            <option>Software Solutions</option>
           </select>
         </div>
-
-        <div class="form-group">
-          <label for="details">Details of What You Want *</label>
-          <textarea id="details" name="Issue_Details" rows="5" placeholder="Describe what support or service you need..." required></textarea>
+        <div>
+          <label for="issue-desc">Describe What You Need *</label>
+          <textarea id="issue-desc" rows="4" required placeholder="Describe your technical issue or project requirement..."></textarea>
         </div>
-
-        <button type="submit" class="submit-btn">Submit Inquiry</button>
+        <button type="submit" class="btn-primary">Transmit Inquiry to RR Techsol</button>
       </form>
     </div>
   </section>
 
-  <!-- ================= 4. CONTACT DETAILS (EXACT CARD FRONT DETAILS) ================= -->
-  <section id="contact" class="section-wrap">
-    <div class="section-header pop-item">
-      <h2>Contact <span>Details</span></h2>
-      <p>Connect directly with RR Techsol</p>
+  <!-- Contact Details -->
+  <section id="contact" class="content-sec">
+    <div class="sec-header pop-scroll">
+      <h2>Contact Details</h2>
+      <p>Direct communication channels with Ravinder Kumar</p>
     </div>
-
-    <div class="contact-card pop-item">
-      <!-- EDIT HERE: Contact Person -->
-      <div class="contact-person">Ravinder Kumar</div>
-
-      <div class="contact-list">
-        <!-- Phone -->
-        <div class="contact-row pop-item">
-          <div class="contact-icon">&#9742;</div>
-          <div>
-            <h4>Phone / WhatsApp</h4>
-            <p><a href="tel:+919818215549">9818215549</a></p>
-          </div>
-        </div>
-
-        <!-- Email -->
-        <div class="contact-row pop-item">
-          <div class="contact-icon">@</div>
-          <div>
-            <h4>Email</h4>
-            <p><a href="mailto:ravinderosho@gmail.com">ravinderosho@gmail.com</a></p>
-          </div>
-        </div>
-
-        <!-- Address -->
-        <div class="contact-row pop-item">
-          <div class="contact-icon">&#9906;</div>
-          <div>
-            <h4>Office Address</h4>
-            <p>19 D3, Pocket-4, Sector 34 Rohini, Delhi- 110085</p>
-          </div>
-        </div>
+    <div class="contact-grid">
+      <div class="contact-card-3d pop-scroll">
+        <h4>Contact Person</h4>
+        <p>Ravinder Kumar</p>
+      </div>
+      <div class="contact-card-3d pop-scroll">
+        <h4>Phone / WhatsApp</h4>
+        <p><a href="tel:+919818215549" style="color: inherit; text-decoration: none;">+91 9818215549</a></p>
+      </div>
+      <div class="contact-card-3d pop-scroll">
+        <h4>Email Address</h4>
+        <p><a href="mailto:ravinderosho@gmail.com" style="color: inherit; text-decoration: none;">ravinderosho@gmail.com</a></p>
+      </div>
+      <div class="contact-card-3d pop-scroll">
+        <h4>Office Address</h4>
+        <p>19 D3, Pocket-4, Sector 34 Rohini, Delhi- 110085</p>
       </div>
     </div>
   </section>
 
   <footer>
-    &copy; 2026 RR Techsol — Smart Solutions. Better Tomorrow. All Rights Reserved.
+    © 2026 RR Techsol — Smart Solutions. Better Tomorrow. | 19 D3, Pocket-4, Sector 34 Rohini, Delhi- 110085
   </footer>
 
-  <!-- ================= JAVASCRIPT FOR POP-OUT SCROLL & TECH LINES ================= -->
   <script>
-    // 1. INDIVIDUAL SCROLL POP-OUT ANIMATION FOR EVERY ELEMENT
-    const popItems = document.querySelectorAll('.pop-item');
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry, idx) => {
+    // 1. BIDIRECTIONAL SCROLL POP-UP ANIMATION (Triggers on Scroll Down AND Scroll Up)
+    const popElements = document.querySelectorAll('.pop-scroll');
+    const scrollObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
         if (entry.isIntersecting) {
-          setTimeout(() => {
-            entry.target.classList.add('visible');
-          }, idx * 70); // Staggered pop-out effect as you scroll
+          entry.target.classList.add('in-view');
+        } else {
+          entry.target.classList.remove('in-view');
         }
       });
     }, {
       threshold: 0.12
     });
 
-    popItems.forEach((item) => observer.observe(item));
+    popElements.forEach(el => scrollObserver.observe(el));
 
-    // 2. SUBTLE BLUE TECH CIRCUIT NETWORK IN HERO BACKGROUND
-    const canvas = document.getElementById('tech-canvas');
+    // 2. DIRECT EMAIL INQUIRY HANDLER
+    function sendEmail(e) {
+      e.preventDefault();
+      const name = document.getElementById('sender-name').value;
+      const email = document.getElementById('sender-email').value;
+      const service = document.getElementById('support-service').value;
+      const desc = document.getElementById('issue-desc').value;
+
+      const subject = encodeURIComponent(`RR Techsol Inquiry: ${service} - from ${name}`);
+      const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\nService: ${service}\n\nDetails:\n${desc}`);
+      window.location.href = `mailto:ravinderosho@gmail.com{subject}&body=${body}`;
+    }
+
+    // 3. 3D TILT EFFECT ON SERVICE & CONTACT CARDS
+    document.querySelectorAll('.service-card-3d, .contact-card-3d').forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const rx = (((e.clientY - rect.top) / rect.height) - 0.5) * -18;
+        const ry = (((e.clientX - rect.left) / rect.width) - 0.5) * 18;
+        card.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg) scale(1.03)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'rotateX(0deg) rotateY(0deg) scale(1)';
+      });
+    });
+
+    // 4. BUILT-IN 3D TECHNICAL CORE & ORBITAL ENGINE
+    const canvas = document.getElementById('canvas3d');
     const ctx = canvas.getContext('2d');
-    let nodes = [];
+    let width, height;
 
-    function resizeCanvas() {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
+    function resize() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
     }
-    window.addEventListener('resize', resizeCanvas);
-    resizeCanvas();
+    window.addEventListener('resize', resize);
+    resize();
 
-    class Node {
-      constructor() {
-        this.x = Math.random() * canvas.width;
-        this.y = Math.random() * canvas.height;
-        this.vx = (Math.random() - 0.5) * 0.7;
-        this.vy = (Math.random() - 0.5) * 0.7;
+    const phi = (1 + Math.sqrt(5)) / 2;
+    const verts = [
+      [-1,  phi,  0], [ 1,  phi,  0], [-1, -phi,  0], [ 1, -phi,  0],
+      [ 0, -1,  phi], [ 0,  1,  phi], [ 0, -1, -phi], [ 0,  1, -phi],
+      [ phi,  0, -1], [ phi,  0,  1], [-phi,  0, -1], [-phi,  0,  1]
+    ];
+
+    const edges = [];
+    for (let i = 0; i < verts.length; i++) {
+      for (let j = i + 1; j < verts.length; j++) {
+        const dx = verts[i][0] - verts[j][0];
+        const dy = verts[i][1] - verts[j][1];
+        const dz = verts[i][2] - verts[j][2];
+        if (Math.hypot(dx, dy, dz) < 2.1) edges.push([i, j]);
       }
-      update() {
-        this.x += this.vx;
-        this.y += this.vy;
-        if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
-        if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
-      }
-      draw() {
+    }
+
+    const ringPts = Array.from({ length: 64 }, (_, i) => {
+      const a = (i / 64) * Math.PI * 2;
+      return [Math.cos(a) * 3.0, 0, Math.sin(a) * 3.0];
+    });
+
+    const floatNodes = Array.from({ length: 55 }, () => ({
+      x: (Math.random() - 0.5) * 17,
+      y: (Math.random() - 0.5) * 13,
+      z: (Math.random() - 0.5) * 13
+    }));
+
+    let mouseX = 0, mouseY = 0;
+    window.addEventListener('mousemove', (e) => {
+      mouseX = (e.clientX / width - 0.5) * 2;
+      mouseY = (e.clientY / height - 0.5) * 2;
+    });
+
+    function rotate3D(p, ax, ay, az) {
+      let [x, y, z] = p;
+      let y1 = y * Math.cos(ax) - z * Math.sin(ax);
+      let z1 = y * Math.sin(ax) + z * Math.cos(ax);
+      y = y1; z = z1;
+
+      let x2 = x * Math.cos(ay) + z * Math.sin(ay);
+      let z2 = -x * Math.sin(ay) + z * Math.cos(ay);
+      x = x2; z = z2;
+
+      let x3 = x * Math.cos(az) - y * Math.sin(az);
+      let y3 = x * Math.sin(az) + y * Math.cos(az);
+      return [x3, y3, z];
+    }
+
+    function project(p, cx, cy, scale) {
+      const fov = 6;
+      const z = p[2] + fov;
+      const factor = (fov / Math.max(z, 0.5)) * scale;
+      return { x: p[0] * factor + cx, y: p[1] * factor + cy, z: p[2] };
+    }
+
+    let t = 0;
+    function draw3D() {
+      ctx.clearRect(0, 0, width, height);
+      t += 0.01;
+      const scrollY = window.scrollY;
+
+      const cx = width > 860 ? width * 0.77 - Math.min(scrollY * 0.18, width * 0.25) : width * 0.5;
+      const cy = height * 0.48;
+      const scale = Math.min(width, height) * 0.14;
+
+      // Floating Glowing 3D Data Nodes
+      floatNodes.forEach((n, idx) => {
+        const rot = rotate3D([n.x, n.y, n.z], t * 0.25 + mouseY * 0.3, t * 0.3 + mouseX * 0.3, 0);
+        const p = project(rot, width * 0.5, height * 0.5, scale * 0.85);
+        ctx.fillStyle = idx % 2 === 0 ? 'rgba(56, 189, 248, 0.45)' : 'rgba(59, 130, 246, 0.35)';
         ctx.beginPath();
-        ctx.arc(this.x, this.y, 2.2, 0, Math.PI * 2);
-        ctx.fillStyle = '#1a64c2';
+        ctx.arc(p.x, p.y, Math.max(1.5, 4.2 - p.z * 0.2), 0, Math.PI * 2);
         ctx.fill();
-      }
-    }
+      });
 
-    for (let i = 0; i < 65; i++) {
-      nodes.push(new Node());
-    }
+      // Main 3D Wireframe Icosahedron
+      const ax = t * 0.65 + mouseY * 0.8 + scrollY * 0.002;
+      const ay = t + mouseX * 0.8;
+      const projVerts = verts.map(v => project(rotate3D(v, ax, ay, t * 0.3), cx, cy, scale));
 
-    function animate() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      for (let i = 0; i < nodes.length; i++) {
-        nodes[i].update();
-        nodes[i].draw();
-        for (let j = i + 1; j < nodes.length; j++) {
-          const dx = nodes[i].x - nodes[j].x;
-          const dy = nodes[i].y - nodes[j].y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < 130) {
-            ctx.beginPath();
-            ctx.strokeStyle = `rgba(26, 100, 194, ${0.35 * (1 - dist / 130)})`;
-            ctx.lineWidth = 0.8;
-            ctx.moveTo(nodes[i].x, nodes[i].y);
-            ctx.lineTo(nodes[j].x, nodes[j].y);
-            ctx.stroke();
-          }
-        }
-      }
-      requestAnimationFrame(animate);
+      edges.forEach(([i, j]) => {
+        const p1 = projVerts[i];
+        const p2 = projVerts[j];
+        const front = (p1.z + p2.z) / 2 < 0;
+        ctx.strokeStyle = front ? 'rgba(56, 189, 248, 0.85)' : 'rgba(59, 130, 246, 0.25)';
+        ctx.lineWidth = front ? 2.5 : 1.1;
+        ctx.beginPath();
+        ctx.moveTo(p1.x, p1.y);
+        ctx.lineTo(p2.x, p2.y);
+        ctx.stroke();
+      });
+
+      projVerts.forEach(p => {
+        ctx.fillStyle = p.z < 0 ? '#ffffff' : '#38bdf8';
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.z < 0 ? 4.5 : 2.5, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // Glowing Orbiting 3D Swoosh Ring
+      ctx.strokeStyle = 'rgba(56, 189, 248, 0.65)';
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ringPts.forEach((rp, idx) => {
+        const rot = rotate3D(rp, 0.55 + mouseY * 0.5, t * 1.3, 0.35);
+        const p = project(rot, cx, cy, scale);
+        if (idx === 0) ctx.moveTo(p.x, p.y);
+        else ctx.lineTo(p.x, p.y);
+      });
+      ctx.closePath();
+      ctx.stroke();
+
+      requestAnimationFrame(draw3D);
     }
-    animate();
+    draw3D();
   </script>
 </body>
 </html>
-
-  
